@@ -108,48 +108,69 @@ int main() {
     const int timeLimit = 10;
     char buffer[100];  // 入力文字列を格納するバッファ
     int index = 0;     //文字入力用
+    int i = 1;
+    int score = 0;
+    fisherYatesShuffle(arr,QUIZ_MAX);
 
-    //表示
-    printIntArray(arr, QUIZ_MAX);
-    //shuffle
-    fisherYatesShuffle(arr, QUIZ_MAX);
-
-    printIntArray(arr, QUIZ_MAX);
-
-    time_t start = time(NULL);// 現在時刻を取得
-
-    printf("%s\n", Q[arr[1]]);//文字列
-
-    printf("文字を入力してください (Enterで終了):\n");
     while (!GameOver) {
 
-        double elapsed = difftime(time(NULL), start);//「現在時刻と開始時刻の差を秒単位で計算する
-        int remaining = (int)(timeLimit - elapsed); // 小数を切り捨てて整数秒に
+        //問題表示
+        printf("%s", Q[arr[i]]);//文字列
 
-     
-        if (kbhit()) {              // キーが押されたら
-            char input = getch();       // 1文字取得
 
-            if (input == '\r') {        // Enterキーで終了
-                buffer[index] = '\0'; // 文字列の終端
+        buffer[0] = '\0';   // 空文字列にする
+        index = 0;          // 入力位置をリセットs
+        time_t start = time(NULL);// 現在時刻を取得
+        printf("文字を入力してください (Enterで終了):\n");
+        while (true) {
+
+            double elapsed = difftime(time(NULL), start);//「現在時刻と開始時刻の差を秒単位で計算する
+            int remaining = (int)(timeLimit - elapsed); // 小数を切り捨てて整数秒に
+
+            if (kbhit()) {              // キーが押されたら
+                char input = getch();       // 1文字取得
+
+                if (input == '\r') {        // Enterキーで終了
+                    buffer[index] = '\0'; // 文字列の終端
+                    break;
+                }
+                else if (input == '\b') {
+                    if (index > 0)//inpLen が 0 より大きければ、最後の文字を削除。
+                    {
+                        index--;              // 1文字削除
+                        buffer[index] = '\0'; // 終端を更新
+                    
+                    }
+                }
+                else {
+                    buffer[index++] = input;    // バッファに格納
+                    buffer[index] = '\0'; // 文字列の終端
+                    printf("%s", buffer);        // 入力した文字を表示
+                }
+            }
+            //時間切れ
+            if (remaining <= 0) {
+                printf("\r時間切れ！  \n"); // 最後は改行して終了 \nは改行
+                buffer[0] = '\0';   // 空文字列にする
+                index = 0;          // 入力位置をリセットs
                 break;
             }
-    
-
-
-            buffer[index++] = input;    // バッファに格納
-            printf("%s", buffer);        // 入力した文字を表示
+            printf("\r残り時間: %d秒   ", remaining); // 改行せずに上書き　\rで同じ行の先頭から文字を上書き
+   
         }
-
-
-
-        if (remaining <= 0) {
-            printf("\r時間切れ！  \n"); // 最後は改行して終了 \nは改行
-            break;
+        i++;
+        //strcmp関数が「0を返すと一致している」と判断できる理由は、関数の仕様
+        if (strcmp(buffer, Ans[i]) == 0) {
+            printf("正解\n");
+            score++;
         }
-
-
-        printf("\r残り時間: %d秒   ", remaining); // 改行せずに上書き　\rで同じ行の先頭から文字を上書き
+        else if (strcmp(buffer, "a") == 0) {
+            printf("答え: %s\n", Ans[i]);
+            printf("もう一度入力してください。\n\n");
+        }
+        else {
+            printf("不正解\n\n");
+        }
     }
     printf("\n入力された文字列: %s\n", buffer);
 }
