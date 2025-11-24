@@ -19,8 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="SecQuizGameCpp.cpp" />
-    <ClCompile Include="SecQuizGameMain.cpp" />
+    <ClCompile Include="fisherYatesSHUFFLE.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SecQuizGame.h" />
